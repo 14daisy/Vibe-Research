@@ -95,10 +95,13 @@
       radial-gradient(980px 720px at 108% 112%, hsl(220 65% 60% / 0.06), transparent 55%);
   }
 
-  /* prose 表格 */
+  /* Markdown 内容：AI 输出统一用 GFM 渲染，表格在窄气泡中横向滚动。 */
   .prose table { border-collapse: collapse; width: 100%; }
   .prose th, .prose td { border: 1px solid hsl(var(--border)); }
   .prose tbody tr:nth-child(even) { background: hsl(var(--muted) / 0.3); }
+  .ai-message-markdown :where(p, ul, ol, table, pre, blockquote) { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+  .ai-message-markdown :where(p:first-child, ul:first-child, ol:first-child, table:first-child, pre:first-child, blockquote:first-child) { margin-top: 0; }
+  .ai-message-markdown :where(p:last-child, ul:last-child, ol:last-child, table:last-child, pre:last-child, blockquote:last-child) { margin-bottom: 0; }
 
   ::-webkit-scrollbar { width: 7px; height: 7px; }
   ::-webkit-scrollbar-track { background: transparent; }

@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Trash2, ChevronDown, ChevronRight, NotebookPen } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Disclaimer } from "@/components/ui/Disclaimer";
+import { MarkdownContent } from "@/components/ui/MarkdownContent";
 import { loadNotes, deleteNote, clearNotes, type Note } from "@/lib/notes";
 
 const KIND_COLOR: Record<string, string> = {
@@ -58,9 +57,7 @@ export function Notes() {
                 </div>
                 {open && (
                   <div className="border-t border-border/40 px-4 py-3">
-                    <div className="prose prose-sm prose-invert max-w-none text-foreground">
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{n.content}</ReactMarkdown>
-                    </div>
+                    <MarkdownContent content={n.content} />
                   </div>
                 )}
               </GlassCard>
